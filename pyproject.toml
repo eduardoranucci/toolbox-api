@@ -1,7 +1,7 @@
 [project]
-name = "template-fastapi"
+name = "toolbox-api"
 version = "0.1.0"
-description = "FastAPI template com estrutura por domínio, rate limiting e MySQL async."
+description = "API de utilitários (Toolbox) — XML Reader e outros."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -9,7 +9,10 @@ dependencies = [
     "alembic>=1.16.5",
     "cryptography>=48.0.0",
     "fastapi[standard]>=0.128.8",
+    "lxml>=5.0.0",
+    "openpyxl>=3.1.0",
     "pydantic-settings>=2.11.0",
+    "python-dateutil>=2.9.0",
     "slowapi>=0.1.9",
     "sqlalchemy[asyncio]>=2.0.50",
 ]

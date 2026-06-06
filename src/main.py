@@ -2,15 +2,15 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
-from fastapi.middleware.cors import CORSMiddleware
 
 from src.core.config import settings
 from src.core.exceptions import rate_limit_exceeded_handler, unhandled_exception_handler
 from src.core.limiter import limiter
 from src.core.logging import setup_logging
-from src.domains.example.router import router as example_router
+from src.domains.xml_parser.router import router as xml_parser_router
 from src.middleware.correlation_id import CorrelationIdMiddleware
 
 setup_logging(level=settings.log_level)
@@ -22,8 +22,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 
 
 app = FastAPI(
-    title="FastAPI Template",
-    description="Template FastAPI com estrutura por domínio, rate limiting e MySQL async.",
+    title="Toolbox API",
+    description="API de utilitários",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -41,7 +41,7 @@ app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
 app.add_exception_handler(Exception, unhandled_exception_handler)
 app.add_middleware(CorrelationIdMiddleware)
 
-app.include_router(example_router, prefix="/api")
+app.include_router(xml_parser_router, prefix="/api")
 
 
 @app.get("/health", tags=["Health"], summary="Health check")
